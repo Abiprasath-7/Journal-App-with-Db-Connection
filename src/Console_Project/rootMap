@@ -1,0 +1,44 @@
+                      ┌────────────────────────┐
+                      │      JournalApp        │
+                      │────────────────────────│
+                      │ + showMenu()           │
+                      │ + main()               │
+                      └──────────┬─────────────┘
+                                 │ uses
+        ┌────────────────────────┼─────────────────────────┐
+        │                        │                         │
+        ▼                        ▼                         ▼
+┌──────────────────┐     ┌───────────────────┐     ┌──────────────────┐
+│  Authentication   │    │   FileHandler     │     │     Person       │
+│────────────────── │    │───────────────────│     │──────────────────│
+│ - currentUser     │    │ - userFilePath    │     │ - name           │
+│ - loggedIn        │    │ - journalFilePath │     │ - age            │
+│────────────────── │    │───────────────────│     │ - email          │
+│ + signUp()        │    │ + saveJournals()  │     │ - password       │
+│ + signIn()        │    │ + readJournals()  │     │──────────────────│
+│ + logout()        │    │ + saveUser()      │     │ + displayPerson()│
+└────────┬──────────┘    │ + readUser()      │     └─────────┬────────┘
+         │               └───────────────────┘               │
+         │ currentUser                                       │
+         │                                                   │
+         │                              ┌────────────────────┴────────────────────┐
+         │                              │                                         │
+         ▼                              ▼                                         ▼
+┌────────────────────┐         ┌────────────────────┐                  ┌────────────────────┐
+│     Journalist     │         │        User        │                  │      Journal       │
+│────────────────────│         │────────────────────│                  │────────────────────│
+│ - totalPosts       │         │ - id               │                  │ - id               │
+│ - status           │         │ - isPremium        │                  │ - title            │
+│────────────────────│         │ - favourites[]     │                  │ - content          │
+│ + createJournal()  │         │────────────────────│                  │ - likes            │
+│ + editJournal()    │         │ + viewAvailable...()│                 │ - author (Journalist)│
+│ + deleteJournal()  │         │ + searchJournal()   │                 │ - publishedDate    │
+│ + viewJournal()    │         │ + addFavourites()   │                 │ - comment          │
+│ + displayJournal() │         │ + removeFavourites()│                 │────────────────────│
+└────────────────────┘         │ + viewFavourites()  │                 ;│ + setTitle()       │
+                               │ + upgradeToPremium()│                 │ + getTitle()       │
+                               │ + addLike()         │                ; │ + setContent()     │
+                               │ + addComment()      │                 │ + getContent()     │
+                               └────────────────────┘                 ;` │ + setAuthor()      │
+                                                                       │ + getAuthor()      │
+                                                                       └────────────────────┘
